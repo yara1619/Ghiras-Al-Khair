@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام التبرع - غراس الخير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/donate.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-internal">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-arrow-right ml-2"></i> العودة للرئيسية
+            </a>
+        </div>
+    </nav>
+
+    <div id="overlay"></div>
+
+    <div id="successMessage" class="custom-alert shadow" style="display: none;">
+        <div class="text-center p-4">
+            <i class="fas fa-check-circle text-success mb-3" style="font-size: 50px;"></i>
+            <h3 class="font-weight-bold">تم التبرع بنجاح!</h3>
+            <p class="text-muted">شكراً لك على عطائك، سيتم تحويلك للرئيسية...</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm p-4 rounded-lg">
+                    <form id="donationForm">
+                        <div class="text-center mb-4">
+                            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                <label class="btn btn-outline-success active px-4">
+                                    <input type="radio" name="type" checked> تبرع لمرة واحدة
+                                </label>
+                                <label class="btn btn-outline-success px-4">
+                                    <input type="radio" name="type"> تبرع شهري
+                                </label>
+                            </div>
+                        </div>
+
+                        <label class="font-weight-bold mb-3">حدد مبلغ التبرع</label>
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-2">
+                                <div class="amount-card text-center p-3 border rounded active" data-amount="10">
+                                    <h4 class="mb-1">$10</h4>
+                                    <p class="small text-muted mb-0">توفر وجبات ليوم كامل</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <div class="amount-card text-center p-3 border rounded" data-amount="50">
+                                    <h4 class="mb-1">$50</h4>
+                                    <p class="small text-muted mb-0">تؤمن زي مدرسي وكتب</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <div class="amount-card text-center p-3 border rounded" data-amount="100">
+                                    <h4 class="mb-1">$100</h4>
+                                    <p class="small text-muted mb-0">تساهم في كفالة كاملة</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="number" id="customAmount" class="form-control form-control-payment mb-4" placeholder="أو أدخل مبلغاً آخر">
+
+                        <hr>
+
+                        <h5 class="mb-3"><i class="fas fa-shield-alt ml-2 text-primary"></i> دفع آمن 100%</h5>
+                        <div class="form-group">
+                            <input type="text" class="form-control form-control-payment" placeholder="الاسم على البطاقة" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="text" class="form-control form-control-payment mb-3" placeholder="رقم البطاقة" required>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control form-control-payment mb-3" placeholder="CVV" required>
+                            </div>
+                        </div>
+
+                        <div class="custom-control custom-checkbox mb-4">
+                            <input type="checkbox" class="custom-control-input" id="anon">
+                            <label class="custom-control-label" for="anon">التبرع كفاعل خير (إخفاء الاسم)</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-confirm-donation btn-block pulse-animation">
+                            <i class="fas fa-heart ml-2"></i> تأكيد التبرع الآن
+                        </button>                        
+                        
+                        <div class="text-center mt-4 text-muted">
+                            <i class="fab fa-cc-visa fa-2x mx-1"></i>
+                            <i class="fab fa-cc-mastercard fa-2x mx-1"></i>
+                            <i class="fab fa-cc-paypal fa-2x mx-1"></i>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/donate.js"></script>
+</body>
+</html>

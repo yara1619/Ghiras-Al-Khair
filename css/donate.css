@@ -1,0 +1,175 @@
+/* --- 1. المتغيرات والخطوط الأساسية --- */
+:root {
+    --primary-color: #1a2b48;
+    --secondary-color: #28a745;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    font-family: 'Cairo', sans-serif !important;
+    direction: rtl;
+    text-align: right;
+    background-color: var(--light-bg);
+    color: #333;
+}
+
+/* --- 2. الناف بار الداخلية (الزجاجية) --- */
+.navbar-internal {
+    background: rgba(26, 43, 72, 0.95) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 15px 0 !important;
+    border-bottom: 2px solid var(--secondary-color);
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-internal .navbar-brand {
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.navbar-internal .navbar-brand:hover {
+    color: var(--secondary-color) !important;
+    opacity: 0.8;
+}
+
+/* --- 3. تصميم كروت المبالغ --- */
+.amount-card {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+    border: 2px solid #eee !important;
+    border-radius: 15px;
+    height: 100%;
+}
+
+.amount-card h4 {
+    color: var(--primary-color);
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.amount-card p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.amount-card:hover {
+    border-color: var(--secondary-color) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.amount-card.active {
+    border-color: var(--secondary-color) !important;
+    background-color: #f0fff4 !important;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.15);
+    position: relative;
+}
+
+/* إضافة علامة "صح" عند تفعيل الكرت */
+.amount-card.active::after {
+    content: '\f058';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    color: var(--secondary-color);
+    background: #fff;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+/* --- 4. المدخلات والأزرار --- */
+.form-control-payment {
+    height: 55px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.form-control-payment:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.1);
+    outline: none;
+}
+
+.btn-confirm-donation {
+    background: linear-gradient(45deg, #28a745, #34ce57);
+    color: white !important;
+    border: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.25);
+    transition: 0.4s;
+}
+
+.btn-confirm-donation:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(40, 167, 69, 0.35);
+    filter: brightness(1.1);
+}
+
+/* --- 5. رسالة النجاح والأنيميشن --- */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 9998;
+    display: none;
+}
+
+.custom-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    z-index: 9999;
+    padding: 30px;
+    border-radius: 25px;
+    border-bottom: 8px solid var(--secondary-color);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+    0% { transform: translate(-50%, -100%); opacity: 0; }
+    100% { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+.pulse-animation {
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.6); }
+    70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+/* --- 6. تحسينات الهواتف --- */
+@media (max-width: 768px) {
+    .amount-card {
+        margin-bottom: 10px;
+        padding: 15px !important;
+    }
+    .btn-confirm-donation {
+        font-size: 1.1rem;
+    }
+}

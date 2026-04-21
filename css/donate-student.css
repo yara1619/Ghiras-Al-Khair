@@ -1,0 +1,84 @@
+/* الخلفية المعتمة عند ظهور رسالة النجاح*/
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9998;
+    display: none;
+    backdrop-filter: blur(3px); 
+}
+
+/* صندوق رسالة النجاح  */
+.custom-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    z-index: 9999;
+    padding: 30px;
+    border-radius: 20px;
+    border-top: 6px solid #28a745; /* خط أخضر علوي */
+    min-width: 320px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* تأثير نبض للأيقونة */
+.fa-check-circle {
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.bg-dark-blue{
+    background-color:#1a2b48 ;
+}
+/* تنسيق كروت المبالغ */
+.amount-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.amount-card:hover {
+    border-color: #28a745 !important;
+    background-color: #f8fff9;
+}
+
+.amount-card.active {
+    border-color: #28a745 !important;
+    background-color: #28a745;
+    color: white !important;
+}
+
+.amount-card.active p, .amount-card.active h4 {
+    color: white !important;
+}
+/* تأثير النبض للزر */
+.pulse-animation {
+    animation: pulse-green 2s infinite;
+    border: none;
+}
+
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(40, 167, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+/* تنسيق  للزر عند الضغط */
+.btn-confirm-donation:active {
+    transform: scale(0.98);
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كفالة طالب علم - غراس الخير</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/donate-student.css"> 
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-arrow-right ml-2"></i> العودة للمشاريع</a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                    <img src="imgeas/4.jpg" class="card-img-top" alt="طالب علم" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <h4 class="font-weight-bold text-primary">كفالة طالب علم</h4>
+                        <p class="text-muted small">بصدقتك تضيء طريق العلم لعقول مبدعة حالت ظروفهم المادية دون إكمال مسيرتهم.</p>
+                        <hr>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><i class="fas fa-book-reader text-primary ml-2"></i> دفع الرسوم الدراسية</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success ml-2"></i> تأمين القرطاسية والكتب</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success ml-2"></i> دعم المواهب المتميزة</li>
+                        </ul>
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-1 small font-weight-bold">
+                                <span>تم جمع $7,500</span>
+                                <span>المستهدف $10,000</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm p-4 rounded-lg">
+                    <form id="donationForm">
+                        <h5 class="mb-4 font-weight-bold border-bottom pb-2">اختر مبلغ الكفالة</h5>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="amount-card text-center p-3 border rounded clickable" data-amount="30">
+                                    <h4 class="mb-1">$30</h4>
+                                    <p class="small text-muted mb-0">حقيبة مدرسية</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="amount-card text-center p-3 border rounded active clickable" data-amount="150">
+                                    <h4 class="mb-1">$150</h4>
+                                    <p class="small text-muted mb-0">كفالة فصل دراسي</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="amount-card text-center p-3 border rounded clickable" data-amount="300">
+                                    <h4 class="mb-1">$300</h4>
+                                    <p class="small text-muted mb-0">كفالة سنة كاملة</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="font-weight-bold">مبلغ مخصص للكفالة</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-white border-left-0">$</span>
+                                </div>
+                                <input type="number" id="customAmount" class="form-control border-right-0" placeholder="0.00" value="150">
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 font-weight-bold"><i class="fas fa-lock ml-2 text-success"></i> الدفع الآمن</h5>
+                        <input type="text" class="form-control form-control-payment mb-3" placeholder="اسم صاحب البطاقة" required>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <input type="text" class="form-control form-control-payment" placeholder="رقم البطاقة" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <input type="text" class="form-control form-control-payment" placeholder="CVV" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg py-3 mt-3 btn-confirm-donation pulse-animation text-white">
+                            <i class="fas fa-graduation-cap ml-2"></i> إتمام كفالة الطالب
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9998; display: none;"></div>
+    <div id="successMessage" class="custom-alert shadow" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; z-index: 9999; padding: 30px; border-radius: 20px; border-top: 5px solid #007bff; min-width: 320px; text-align: center;">
+        <i class="fas fa-user-graduate text-primary mb-3" style="font-size: 60px;"></i>
+        <h3 class="font-weight-bold">تمت الكفالة!</h3>
+        <p class="text-muted">شكراً لمساهمتك في بناء مستقبل طالب علم. انتظر قليلاً...</p>
+    </div>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/donate-student.js"></script> 
+</body>
+</html>
